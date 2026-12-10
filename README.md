@@ -9,6 +9,12 @@ A static multi-page menu experience for **Enish Restaurant & Lounge** paired wit
 - **Admin dashboard**: `admin-dashboard.html` + `admin-dashboard.js` provide a GUI for editing menu items and offers, downloading updated HTML/JSON, and tracking unsaved changes.
 - **Shared assets**: Brand imagery lives in `images/`.
 
+## Design notes
+
+- `style.css` holds the whole visual system (warm black, brass gold, ember red; Cormorant Garamond + Jost). Colours and column widths are CSS variables at the top of the file.
+- Each page has a hero (`.page-hero`) outside `<main>`. The menu items inside `<main>` keep their original class names because the admin dashboard reads and writes them. Restyle them in CSS, but don't rename them.
+- `menu.js` loads the next category under the current one as you scroll, pulling in that page's hero too.
+
 ## Quick start
 
 1. Install a lightweight static server if you need one:

@@ -62,7 +62,8 @@
     const overlay = el('div','offers-overlay');
     const panel = el('div','offers-panel');
     const header = el('div','offers-header');
-    const title = el('h2','offers-heading','This Week at Enish');
+    const title = el('h2','offers-heading');
+    title.innerHTML = 'This Week at <em>Enish</em>';
     const close = el('button','offers-close','×');
     close.setAttribute('aria-label','Close offers');
     close.addEventListener('click', () => dismissModal(wrap));
@@ -131,6 +132,7 @@
     panel.addEventListener('transitionend', () => { if(!document.body.contains(wrap)) document.removeEventListener('keydown', escListener); });
 
     document.body.appendChild(wrap);
+    document.body.classList.add('offers-open');
     requestAnimationFrame(()=> {
       wrap.classList.add('open');
       // After animation frame, focus today's title for visibility / accessibility.
@@ -140,13 +142,18 @@
 
   function dismissModal(wrap){
     wrap.classList.remove('open');
+    document.body.classList.remove('offers-open');
+    const trigger = document.querySelector('.offers-trigger');
+    if(trigger) trigger.focus({preventScroll:true});
     setTimeout(()=> wrap.remove(), 250);
   }
 
   function ensureTrigger(){
     if(document.querySelector('.offers-trigger')) return;
-    const btn = el('button','offers-trigger','See Offers');
+    const btn = el('button','offers-trigger');
     btn.type = 'button';
+    btn.innerHTML = '<span class="pulse" aria-hidden="true"></span><span>Tonight\u2019s Offers</span>';
+    btn.setAttribute('aria-haspopup','dialog');
     btn.addEventListener('click', async () => {
       const offers = await loadOffers();
       buildModal(offers);
@@ -156,17 +163,6 @@
 
   function init(){ ensureTrigger(); }
 
-  /* ===== Scroll Reveal for Menu Items ===== */
-  function initReveal(){
-    const items = document.querySelectorAll('.menu-section .menu-item, .spirits-item, .wine-item, .beer-item, .misc-item');
-    items.forEach(it=> it.classList.add('reveal'));
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if(entry.isIntersecting){ entry.target.classList.add('in'); obs.unobserve(entry.target);} 
-      });
-    }, { threshold:0.12 });
-    items.forEach(it=> obs.observe(it));
-  }
 
   /* ===== Countdown Logic (Dubai time with 4 AM rollover) ===== */
   function msUntilNextRollover(){
@@ -210,7 +206,7 @@
     function tick(){
       const remain = msUntilNextRollover();
       if(remain <= 0){ elm.textContent = 'Updating...'; setTimeout(()=>{ location.reload(); }, 1500); return; }
-      elm.textContent = 'Next offer refresh in ' + formatDuration(remain);
+      elm.textContent = 'Next offer in ' + formatDuration(remain);
       requestAnimationFrame(()=> setTimeout(tick, 1000));
     }
     tick();
@@ -237,7 +233,7 @@
   function buildHappyHourPanel(){
     const panel = el('div','happy-hour-panel');
     const head = el('div','happy-hour-head');
-    const back = el('button','happy-hour-back','← Back');
+    const back = el('button','happy-hour-back','← Back to offers');
     back.setAttribute('aria-label','Back to weekly offers');
     back.addEventListener('click', closeHappyHour);
     const title = el('h3','happy-hour-title', HAPPY_HOUR.title);
@@ -262,6 +258,8 @@
     const panel = document.querySelector('.happy-hour-panel');
     const offersPanel = document.querySelector('.offers-panel');
     if(!panel || !offersPanel) return;
+    const body = offersPanel.querySelector('.offers-body');
+    if(body) body.scrollTop = 0;
     offersPanel.classList.add('hh-open');
     panel.scrollTop = 0;
   }
@@ -275,7 +273,7 @@
   function launchConfetti(container){
     const layer = el('div','confetti-layer');
     container.appendChild(layer);
-    const colors = ['#e8d9a8','#c3ac6e','#fff','#d4c28b','#bfa76a'];
+    const colors = ['#e3c88e','#cfae6c','#f2eadc','#c4242c','#bb9b5b'];
     const pieces = 24;
     for(let i=0;i<pieces;i++){
       const p = el('div','confetti-piece');
@@ -299,8 +297,6 @@
     }, 300);
   };
 
-  // Kick off reveal animations on load
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', ()=> { initReveal(); }); else initReveal();
 
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
