@@ -128,11 +128,14 @@ a { color: inherit; }
 
 .brand { display: block; line-height: 0; }
 .logo {
-  height: 52px;
+  /* scales with the screen: 60px on small phones up to 92px on desktop */
+  height: clamp(60px, 16vw, 92px);
+  max-width: 78vw;
+  object-fit: contain;
   width: auto;
   transition: height .3s var(--ease), opacity .2s;
 }
-.site-header.scrolled .logo { height: 34px; }
+.site-header.scrolled .logo { height: clamp(40px, 10vw, 52px); }
 .brand:hover .logo { opacity: .85; }
 
 .menu-nav-wrapper { width: 100%; }
@@ -922,8 +925,6 @@ body.offers-open { overflow: hidden; }
 @media (max-width: 640px) {
   body { font-size: 15px; }
   .site-header-inner { padding-top: 14px; gap: 8px; }
-  .logo { height: 38px; }
-  .site-header.scrolled .logo { height: 28px; }
   .site-header .menu-nav a { padding: 9px 2px 12px; font-size: 12px; letter-spacing: .12em; }
   .site-header .menu-nav { gap: 18px; }
 
