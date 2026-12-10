@@ -117,14 +117,14 @@ a { color: inherit; }
 .site-header-inner {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 22px var(--gutter) 0;
+  padding: 16px var(--gutter) 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
   transition: padding .3s var(--ease), gap .3s var(--ease);
 }
-.site-header.scrolled .site-header-inner { padding-top: 12px; gap: 10px; }
+.site-header.scrolled .site-header-inner { padding-top: 10px; gap: 4px; }
 
 .brand { display: block; line-height: 0; }
 .logo {
@@ -227,14 +227,14 @@ main { display: block; }
    ========================================================= */
 .page-hero {
   text-align: center;
-  padding: clamp(48px, 9vw, 96px) 0 clamp(36px, 6vw, 64px);
+  padding: clamp(28px, 5vw, 56px) 0 clamp(24px, 4vw, 40px);
 }
 
 .page-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin: 0 0 22px;
+  margin: 0 0 14px;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: .32em;
@@ -266,14 +266,14 @@ main { display: block; }
 
 .page-tagline {
   max-width: 34em;
-  margin: 22px auto 0;
+  margin: 14px auto 0;
   font-size: clamp(15px, 1.9vw, 18px);
   color: var(--ink-soft);
   text-wrap: balance;
 }
 
 .page-note {
-  margin: 26px 0 0;
+  margin: 16px 0 0;
   display: inline-flex;
   align-items: center;
   gap: 14px;
@@ -297,13 +297,13 @@ main { display: block; }
 .spirits-grid {
   display: flex;
   flex-direction: column;
-  gap: clamp(44px, 7vw, 80px);
+  gap: clamp(32px, 5vw, 56px);
 }
 
 .misc-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-  gap: clamp(44px, 7vw, 80px) clamp(40px, 6vw, 88px);
+  gap: clamp(32px, 5vw, 56px) clamp(40px, 6vw, 88px);
   align-items: start;
 }
 
@@ -382,7 +382,7 @@ main .divider { display: none; }
   display: flex;
   align-items: baseline;
   gap: 0;
-  padding: 11px 0;
+  padding: 9px 0;
   border-bottom: 1px solid rgba(207, 174, 108, .07);
   transition: background-color .25s var(--ease);
 }
@@ -452,10 +452,10 @@ main .misc-table,
 .menu-item {
   counter-increment: sig;
   position: relative;
-  padding: 26px 0 28px;
+  padding: 18px 0 20px;
   border-bottom: 1px solid var(--line);
 }
-.menu-item:first-of-type { padding-top: 8px; }
+.menu-item:first-of-type { padding-top: 4px; }
 .menu-item:last-child { border-bottom: 0; }
 
 .menu-item-header {
@@ -500,10 +500,10 @@ main .misc-table,
 
 .menu-item-body { padding-left: calc(1.6em + 12px); }
 .menu-item-body p {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   max-width: 46ch;
   font-size: 15px;
-  line-height: 1.7;
+  line-height: 1.55;
   color: var(--ink-soft);
 }
 
@@ -516,10 +516,10 @@ body[data-page="index.html"] main .misc-table,
 /* =========================================================
    Sequential "next page" chunks loaded by menu.js
    ========================================================= */
-.page-chunk { display: block; margin-top: clamp(72px, 10vw, 120px); }
+.page-chunk { display: block; margin-top: clamp(48px, 7vw, 80px); }
 .page-chunk-divider { display: none; }
 .page-chunk .page-hero {
-  padding-top: clamp(40px, 6vw, 64px);
+  padding-top: clamp(28px, 4vw, 48px);
   border-top: 1px solid var(--line);
 }
 
@@ -527,8 +527,8 @@ body[data-page="index.html"] main .misc-table,
    Footer
    ========================================================= */
 .site-footer {
-  margin-top: clamp(96px, 12vw, 150px);
-  padding: 56px 0 120px;
+  margin-top: clamp(64px, 9vw, 100px);
+  padding: 44px 0 110px;
   border-top: 1px solid var(--line);
   text-align: center;
 }
@@ -924,18 +924,20 @@ body.offers-open { overflow: hidden; }
 
 @media (max-width: 640px) {
   body { font-size: 15px; }
-  .site-header-inner { padding-top: 14px; gap: 8px; }
+  .site-header-inner { padding-top: 10px; gap: 4px; }
   .site-header .menu-nav a { padding: 9px 2px 12px; font-size: 12px; letter-spacing: .12em; }
   .site-header .menu-nav { gap: 18px; }
 
   .misc-name { font-size: 15px; }
-  .misc-item { padding: 10px 0; }
+  .misc-item { padding: 8px 0; }
   .misc-item > .misc-price,
   .misc-price-group > span { font-size: 18px; }
 
   .menu-item-body { padding-left: 0; }
-  .menu-item-header { flex-wrap: wrap; }
-  .menu-item-header::before { width: 100%; }
+  .menu-item-header { gap: 8px; }
+  .menu-item-header::before { min-width: 0; font-size: 14px; }
+  .menu-item-name { font-size: 22px; }
+  .menu-item-price { font-size: 22px; }
 
   .footer-nav a { font-size: 18px; }
 
